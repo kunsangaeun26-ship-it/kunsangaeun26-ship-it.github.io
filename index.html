@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Just One 10 MINUTES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double&family=Timmana&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">DON'T FORGET ANYTHING</p>
+      <h1>Just One 10 MINUTES!</h1>
+      <p class="subtitle">나가기 전, 준비물 챙기기!</p>
+    </div>
+    <div class="header-stamp">GO!<br>GO!</div>
+  </header>
+
+  <main id="main-content" class="calendar-screen">
+    <section class="check-section">
+      <div id="calendar-view" class="calendar-paper">
+        <div class="calendar-heading">
+          <button id="previous-month" class="calendar-nav" type="button" aria-label="이전 달">‹</button>
+          <div class="calendar-title-box">
+            <p>MY MONTHLY PLAN</p>
+            <h3 id="calendar-month"></h3>
+          </div>
+          <button id="next-month" class="calendar-nav" type="button" aria-label="다음 달">›</button>
+        </div>
+        <div class="calendar-weekdays">
+          <span>Monday</span><span>Tuesday</span><span>Wednesday</span><span>Thursday</span><span>Friday</span><span>Saturday</span><span>Sunday</span>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+        <div class="calendar-notes">
+          <p id="current-datetime" class="current-datetime"></p>
+          <div class="notes-heading"><h3>오늘 챙길 것</h3><span class="notes-rule"></span></div>
+          <ul id="today-note-list" class="today-note-list"></ul>
+          <p id="today-note-empty" class="today-note-empty">오늘 챙길 준비물이 아직 없어요.</p>
+        </div>
+      </div>
+
+      <div id="checklist-view" class="hidden checklist-paper">
+        <p class="paper-title">TO DO LIST</p>
+        <div class="selected-day-heading">
+          <div>
+            <p class="eyebrow">SELECTED DATE</p>
+            <h3 id="selected-date-title"></h3>
+          </div>
+          <button id="return-calendar" class="back-calendar-button" type="button">← 달력</button>
+        </div>
+
+        <div class="checklist-progress-heading">
+          <span class="eyebrow">오늘의 준비물</span>
+          <span class="progress-label" id="progress-label">0 / 0 챙김</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <p id="check-message" class="check-message">이날 등록된 준비물이 없어요.</p>
+        <div id="checklist-items" class="checklist-items"></div>
+
+        <div class="category-tools">
+          <label for="item-category">분류 <select id="item-category"><option value="">분류 없음</option></select></label>
+          <div>
+            <button id="add-category" class="text-button" type="button">＋ 분류 추가</button>
+            <button id="delete-category" class="text-button" type="button">분류 삭제</button>
+          </div>
+        </div>
+
+        <form id="add-item-form" class="add-item-form">
+          <input id="new-item-name" type="text" placeholder="필요한 물건" maxlength="30" required>
+          <button class="small-action" type="submit">＋ 추가</button>
+        </form>
+
+        <div class="check-footer">
+          <span></span>
+          <button id="reset-checklist" class="text-button" type="button">체크 초기화</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="timer-panel" class="timer-section hidden">
+      <p class="eyebrow">COUNTDOWN TIMER</p>
+      <h2>나가기 전 카운트다운</h2>
+      <p class="timer-intro">기본 10분이에요. 화살표로 원하는 시간을 정해요.</p>
+
+      <div class="timer-setting">
+        <label>분 <input id="minutes-input" type="number" min="0" max="99" value="10"></label>
+        <span>:</span>
+        <label>초 <input id="seconds-input" type="number" min="0" max="59" value="0"></label>
+        <button id="set-timer" class="small-action" type="button">시간 적용</button>
+      </div>
+
+      <div id="timer-display" class="timer-display">10:00</div>
+      <p id="timer-message" class="timer-message">준비할 시간이에요. 하나씩 체크해요!</p>
+
+      <div class="timer-buttons">
+        <button id="start-timer" class="start-button" type="button">시작</button>
+        <button id="pause-timer" class="pause-button" type="button">잠깐 멈춤</button>
+        <button id="reset-timer" class="reset-button" type="button">초기화</button>
+      </div>
+
+      <div class="timer-tip">마지막 1분에는 타이머가 빨갛게 바뀌어요.</div>
+    </section>
+  </main>
+
+  <footer>
+    <div>다 챙긴거 맞죠???????????</div>
+    <div class="music-credit">Music: “Hitting Motion” by Yari · <a href="https://www.bensound.com/royalty-free-music/track/hitting-motion-percussion-energy" target="_blank" rel="noopener">Bensound.com</a></div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
